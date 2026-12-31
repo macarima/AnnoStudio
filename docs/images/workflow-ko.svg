@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="1320" viewBox="0 0 1100 1320" role="img" aria-labelledby="title desc" xml:lang="ko"><title id="title">AnnoStudio · 단백질 기능 주석 과정</title>
+<desc id="desc">단백질 FASTA에서 시작해 로컬 검색 또는 외부 검색 결과로 기능과 GO를 제안합니다. GO별 근거 평가 후 선택적으로 InterProScan 결과를 병합합니다. 사용자가 채택하고 연결한 주석만 GFF3에 반영합니다.</desc>
+<defs>
+<marker id="main" viewBox="0 0 12 12" refX="10" refY="6" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto"><path d="M1 1 L11 6 L1 11 Z" fill="#668092"/></marker>
+<marker id="opt" viewBox="0 0 12 12" refX="10" refY="6" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto"><path d="M1 1 L11 6 L1 11 Z" fill="#634387"/></marker>
+<marker id="accent" viewBox="0 0 12 12" refX="10" refY="6" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto"><path d="M1 1 L11 6 L1 11 Z" fill="#006c65"/></marker>
+</defs>
+<rect x="1" y="1" width="1098" height="1318" rx="18" fill="#f7fafb" stroke="#dbe6eb" stroke-width="2"/>
+<path d="M1 18 Q1 1 18 1 H1082 Q1099 1 1099 18 V96 H1 Z" fill="#142f42"/>
+<path d="M41 34 H95 M41 50 H95 M41 66 H95" stroke="#71e2c5" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M46 34 h13 M72 34 h16 M54 50 h20 M80 50 h13 M42 66 h21 M73 66 h9" stroke="#71e2c5" stroke-width="10" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="119" y="60" font-family="Arial, Apple SD Gothic Neo, Malgun Gothic, Noto Sans CJK KR, sans-serif" font-size="32" font-weight="700" text-anchor="start" fill="#ffffff">AnnoStudio</text>
+<path d="M333 28 V69" stroke="#688393" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="362" y="60" font-family="Arial, Apple SD Gothic Neo, Malgun Gothic, Noto Sans CJK KR, sans-serif" font-size="31" font-weight="700" text-anchor="start" fill="#ffffff">단백질 기능 주석 과정</text>
+<text x="1050" y="58" font-family="Arial, Apple SD Gothic Neo, Malgun Gothic, Noto Sans CJK KR, sans-serif" font-size="19" font-weight="700" text-anchor="end" fill="#8be5d1">0.7.0   /   Preview 3</text>
+<rect x="60" y="124" width="980" height="100" rx="14" fill="#ffffff" stroke="#c4d4dd" stroke-width="2"/>
+<circle cx="98" cy="174" r="18" fill="#142f42"/>
+<text x="98" y="181" font-family="Arial, Apple SD Gothic Neo, Malgun Gothic, Noto Sans CJK KR, sans-serif" font-size="20" font-weight="700" text-anchor="middle" fill="#ffffff">1</text>
+<text x="137" y="166" font-family="Arial, Apple SD Gothic Neo, Malgun Gothic, Noto Sans CJK KR, sans-serif" font-size="26" font-weight="700" text-anchor="start" fill="#142f42">단백질 FASTA</text>
+<text x="137" y="198" font-family="Arial, Apple SD Gothic Neo, Malgun Gothic, Noto Sans CJK KR, sans-serif" font-size="21" font-weight="400" text-anchor="start" fill="#3b5367">서열과 단백질 ID 확인</text>
+<path d="M550 144 V204" stroke="#d1dfe5" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="584" y="166" font-family="Arial, Apple SD Gothic Neo, Malgun Gothic, Noto Sans CJK KR, sans-serif" font-size="25" font-weight="700" text-anchor="start" fill="#142f42">GFF3  ·  선택</text>
+<text x="584" y="198" font-family="Arial, Apple SD Gothic Neo, Malgun Gothic, Noto Sans CJK KR, sans-serif" font-size="21" font-weight="400" text-anchor="start" fill="#3b5367">단백질 ID를 전사체 또는 CDS에 연결</text>
+<path d="M550 224 v26 H300 v21" stroke="#668092" stroke-width="2.6" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#main)"/>
+<path d="M550 250 H800 v21" stroke="#668092" stroke-width="2.6" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#main)"/>
+<rect x="60" y="276" width="480" height="130" rx="14" fill="#edf4fc" stroke="#a9c5df" stroke-width="2"/>
+<text x="300" y="315" font-family="Arial, Apple SD Gothic Neo, Malgun Gothic, Noto Sans CJK KR, sans-serif" font-size="25" font-weight="700" text-anchor="middle" fill="#30588b">로컬 서열 검색</text>
+<text x="300" y="352" font-family="Arial, Apple SD Gothic Neo, Malgun Gothic, Noto Sans CJK KR, sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#142f42">DIAMOND blastp / NCBI BLAST+</text>
+<text x="300" y="382" font-family="Arial, Apple SD Gothic Neo, Malgun Gothic, Noto Sans CJK KR, sans-serif" font-size="21" font-weight="400" text-anchor="middle" fill="#3b5367">로컬 참조 단백질 DB 사용</text>
+<rect x="560" y="276" width="480" height="130" rx="14" fill="#edf4fc" stroke="#a9c5df" stroke-width="2"/>
+<text x="800" y="315" font-family="Arial, Apple SD Gothic Neo, Malgun Gothic, Noto Sans CJK KR, sans-serif" font-size="25" font-weight="700" text-anchor="middle" fill="#30588b">외부 검색 결과 불러오기</text>
+<text x="800" y="352" font-family="Arial, Apple SD Gothic Neo, Malgun Gothic, Noto Sans CJK KR, sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#142f42">BLAST XML 또는 15열 TSV</text>
+<text x="800" y="382" font-family="Arial, Apple SD Gothic Neo, Malgun Gothic, Noto Sans CJK KR, sans-serif" font-size="21" font-weight="400" text-anchor="middle" fill="#3b5367">원본 FASTA와 대조</text>
+<circle cx="98" cy="307" r="18" fill="#142f42"/>
+<text x="98" y="314" font-family="Arial, Apple SD Gothic Neo, Malgun Gothic, Noto Sans CJK KR, sans-serif" font-size="20" font-weight="700" text-anchor="middle" fill="#ffffff">2</text>
+<path d="M300 406 v26 H800 v-26" stroke="#668092" stroke-width="2.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M550 432 v21" stroke="#668092" stroke-width="2.6" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#main)"/>
+<rect x="60" y="458" width="980" height="208" rx="14" fill="#e5f7f2" stroke="#64b5a5" stroke-width="2"/>
+<circle cx="98" cy="496" r="18" fill="#142f42"/>
+<text x="98" y="503" font-family="Arial, Apple SD Gothic Neo, Malgun Gothic, Noto Sans CJK KR, sans-serif" font-size="20" font-weight="700" text-anchor="middle" fill="#ffffff">3</text>
+<text x="550" y="506" font-family="Arial, Apple SD Gothic Neo, Malgun Gothic, Noto Sans CJK KR, sans-serif" font-size="31" font-weight="700" text-anchor="middle" fill="#006c65">최상위 히트 + GO 근거 평가</text>
+<path d="M92 530 H1008 M550 550 V642" stroke="#9dcfc4" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="300" y="570" font-family="Arial, Apple SD Gothic Neo, Malgun Gothic, Noto Sans CJK KR, sans-serif" font-size="24" font-weight="700" text-anchor="middle" fill="#142f42">최상위 히트에서 주석 제안</text>
+<text x="300" y="607" font-family="Arial, Apple SD Gothic Neo, Malgun Gothic, Noto Sans CJK KR, sans-serif" font-size="21" font-weight="400" text-anchor="middle" fill="#3b5367">Swiss-Prot의 기능명과 GO를</text>
+<text x="300" y="637" font-family="Arial, Apple SD Gothic Neo, Malgun Gothic, Noto Sans CJK KR, sans-serif" font-size="21" font-weight="400" text-anchor="middle" fill="#3b5367">그대로 유지</text>
+<text x="800" y="570" font-family="Arial, Apple SD Gothic Neo, Malgun Gothic, Noto Sans CJK KR, sans-serif" font-size="24" font-weight="700" text-anchor="middle" fill="#142f42">GO 용어마다 근거 표시</text>
+<text x="800" y="607" font-family="Arial, Apple SD Gothic Neo, Malgun Gothic, Noto Sans CJK KR, sans-serif" font-size="21" font-weight="400" text-anchor="middle" fill="#3b5367">다른 분류군과 Pfam 근거를 확인해</text>
+<text x="800" y="637" font-family="Arial, Apple SD Gothic Neo, Malgun Gothic, Noto Sans CJK KR, sans-serif" font-size="21" font-weight="400" text-anchor="middle" fill="#3b5367">검토할 항목 표시</text>
+<path d="M550 666 v47" stroke="#668092" stroke-width="2.6" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#main)"/>
+<rect x="60" y="718" width="284" height="126" rx="14" fill="#f4f0fb" stroke="#c7b4e2" stroke-width="2"/>
+<rect x="756" y="718" width="284" height="126" rx="14" fill="#f4f0fb" stroke="#c7b4e2" stroke-width="2"/>
+<rect x="392" y="718" width="316" height="126" rx="14" fill="#ffffff" stroke="#c4d4dd" stroke-width="2"/>
+<circle cx="428" cy="748" r="18" fill="#142f42"/>
+<text x="428" y="755" font-family="Arial, Apple SD Gothic Neo, Malgun Gothic, Noto Sans CJK KR, sans-serif" font-size="20" font-weight="700" text-anchor="middle" fill="#ffffff">4</text>
+<text x="550" y="772" font-family="Arial, Apple SD Gothic Neo, Malgun Gothic, Noto Sans CJK KR, sans-serif" font-size="25" font-weight="700" text-anchor="middle" fill="#142f42">현재 주석</text>
+<text x="550" y="808" font-family="Arial, Apple SD Gothic Neo, Malgun Gothic, Noto Sans CJK KR, sans-serif" font-size="20" font-weight="400" text-anchor="middle" fill="#3b5367">기능명과 GO 목록</text>
+<text x="202" y="755" font-family="Arial, Apple SD Gothic Neo, Malgun Gothic, Noto Sans CJK KR, sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#634387">기존 주석</text>
+<text x="202" y="791" font-family="Arial, Apple SD Gothic Neo, Malgun Gothic, Noto Sans CJK KR, sans-serif" font-size="21" font-weight="400" text-anchor="middle" fill="#3b5367">TSV / .annot</text>
+<text x="202" y="821" font-family="Arial, Apple SD Gothic Neo, Malgun Gothic, Noto Sans CJK KR, sans-serif" font-size="20" font-weight="400" text-anchor="middle" fill="#3b5367">검색 없이 열기</text>
+<text x="898" y="755" font-family="Arial, Apple SD Gothic Neo, Malgun Gothic, Noto Sans CJK KR, sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#634387">InterProScan 5</text>
+<text x="898" y="791" font-family="Arial, Apple SD Gothic Neo, Malgun Gothic, Noto Sans CJK KR, sans-serif" font-size="21" font-weight="400" text-anchor="middle" fill="#3b5367">외부 XML</text>
+<text x="898" y="821" font-family="Arial, Apple SD Gothic Neo, Malgun Gothic, Noto Sans CJK KR, sans-serif" font-size="20" font-weight="400" text-anchor="middle" fill="#3b5367">검토 후 GO 병합</text>
+<path d="M346 781 H387" stroke="#634387" stroke-width="2.6" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#opt)" stroke-dasharray="7 7"/>
+<path d="M754 781 H713" stroke="#634387" stroke-width="2.6" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#opt)" stroke-dasharray="7 7"/>
+<path d="M550 844 v26 H300 v21" stroke="#668092" stroke-width="2.6" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#main)"/>
+<path d="M550 870 H800 v21" stroke="#668092" stroke-width="2.6" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#main)"/>
+<rect x="60" y="896" width="480" height="130" rx="14" fill="#ffffff" stroke="#c4d4dd" stroke-width="2"/>
+<text x="300" y="939" font-family="Arial, Apple SD Gothic Neo, Malgun Gothic, Noto Sans CJK KR, sans-serif" font-size="25" font-weight="700" text-anchor="middle" fill="#142f42">주석 검토 및 채택</text>
+<text x="300" y="975" font-family="Arial, Apple SD Gothic Neo, Malgun Gothic, Noto Sans CJK KR, sans-serif" font-size="21" font-weight="400" text-anchor="middle" fill="#3b5367">기능명 편집 · GO 근거 확인</text>
+<text x="300" y="1005" font-family="Arial, Apple SD Gothic Neo, Malgun Gothic, Noto Sans CJK KR, sans-serif" font-size="21" font-weight="400" text-anchor="middle" fill="#3b5367">GFF3에 반영할 후보 선택</text>
+<rect x="560" y="896" width="480" height="130" rx="14" fill="#ffffff" stroke="#c4d4dd" stroke-width="2"/>
+<text x="800" y="939" font-family="Arial, Apple SD Gothic Neo, Malgun Gothic, Noto Sans CJK KR, sans-serif" font-size="25" font-weight="700" text-anchor="middle" fill="#142f42">GO 분석  ·  선택</text>
+<text x="800" y="975" font-family="Arial, Apple SD Gothic Neo, Malgun Gothic, Noto Sans CJK KR, sans-serif" font-size="21" font-weight="400" text-anchor="middle" fill="#3b5367">GO Slim으로 상위 범주 요약</text>
+<text x="800" y="1005" font-family="Arial, Apple SD Gothic Neo, Malgun Gothic, Noto Sans CJK KR, sans-serif" font-size="21" font-weight="400" text-anchor="middle" fill="#3b5367">GO enrichment로 과대표현 검정</text>
+<circle cx="98" cy="929" r="18" fill="#142f42"/>
+<text x="98" y="936" font-family="Arial, Apple SD Gothic Neo, Malgun Gothic, Noto Sans CJK KR, sans-serif" font-size="20" font-weight="700" text-anchor="middle" fill="#ffffff">5</text>
+<path d="M300 1026 v26 H800 v-26" stroke="#668092" stroke-width="2.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M550 1052 v21" stroke="#668092" stroke-width="2.6" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#main)"/>
+<rect x="60" y="1078" width="980" height="166" rx="14" fill="#142f42" stroke="#142f42" stroke-width="2"/>
+<circle cx="98" cy="1111" r="18" fill="#96e9d6"/>
+<text x="98" y="1118" font-family="Arial, Apple SD Gothic Neo, Malgun Gothic, Noto Sans CJK KR, sans-serif" font-size="20" font-weight="700" text-anchor="middle" fill="#142f42">6</text>
+<text x="550" y="1120" font-family="Arial, Apple SD Gothic Neo, Malgun Gothic, Noto Sans CJK KR, sans-serif" font-size="26" font-weight="700" text-anchor="middle" fill="#ffffff">결과 저장</text>
+<path d="M390 1140 V1220 M714 1140 V1220" stroke="#567483" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="226" y="1172" font-family="Arial, Apple SD Gothic Neo, Malgun Gothic, Noto Sans CJK KR, sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#96e9d6">새 GFF3</text>
+<text x="226" y="1207" font-family="Arial, Apple SD Gothic Neo, Malgun Gothic, Noto Sans CJK KR, sans-serif" font-size="20" font-weight="400" text-anchor="middle" fill="#ffffff">채택되고 연결된 후보만</text>
+<text x="552" y="1172" font-family="Arial, Apple SD Gothic Neo, Malgun Gothic, Noto Sans CJK KR, sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#96e9d6">전체 후보와 근거</text>
+<text x="552" y="1207" font-family="Arial, Apple SD Gothic Neo, Malgun Gothic, Noto Sans CJK KR, sans-serif" font-size="20" font-weight="400" text-anchor="middle" fill="#ffffff">TSV · JSON · 프로젝트</text>
+<text x="875" y="1172" font-family="Arial, Apple SD Gothic Neo, Malgun Gothic, Noto Sans CJK KR, sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#96e9d6">그림과 표</text>
+<text x="875" y="1207" font-family="Arial, Apple SD Gothic Neo, Malgun Gothic, Noto Sans CJK KR, sans-serif" font-size="20" font-weight="400" text-anchor="middle" fill="#ffffff">SVG · PDF · PNG · XLSX</text>
+<path d="M70 1281 H114" stroke="#634387" stroke-width="2.6" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#opt)" stroke-dasharray="7 7"/>
+<text x="131" y="1288" font-family="Arial, Apple SD Gothic Neo, Malgun Gothic, Noto Sans CJK KR, sans-serif" font-size="20" font-weight="700" text-anchor="start" fill="#634387">선택 입력</text>
+<text x="1037" y="1288" font-family="Arial, Apple SD Gothic Neo, Malgun Gothic, Noto Sans CJK KR, sans-serif" font-size="20" font-weight="400" text-anchor="end" fill="#536d80">기본 분석 경로   ·   GFF3를 입력한 경우에만 새 GFF3를 생성합니다.</text>
+</svg>

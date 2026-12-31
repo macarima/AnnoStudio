@@ -1,15 +1,21 @@
-# D 방식 · 기존 Top 1 주석을 유지하는 근거 평가
+# 최상위 히트 + GO 근거 평가
+
+**Top Hit + GO Evidence Review**는 최상위 히트의 주석을 유지하고 각 GO 용어의 근거를 따로 평가한다. Preview 3의 GO 설정과 기존 검증 보고서에서 **D**로 표시한 방식이다.
+
+[한국어 흐름도](../docs/images/workflow-ko.png) · [English workflow](../docs/images/workflow-en.png)
+
+## 로컬 DIAMOND 기본 분석
 
 1. 기존 단일 검색 경로를 그대로 호출한다. DIAMOND blastp Sensitive, 최대 1개, E-value 10⁻⁵ 조건이다. hit, 기능명, GO와 정렬 수치는 이 검색에서만 가져온다.
-2. 별도 More Sensitive 검색에서 최대 20개, E-value 10⁻³을 사용한다. 이 중 정렬 길이 33 이상이고 E-value가 10⁻⁶ 미만인 결과만 근거 평가에 사용한다. 두 검색의 캐시 키와 분석 기록은 분리된다. 캐시가 없을 때는 Top 1 단독보다 추가 검색 비용이 든다.
+2. 별도 More Sensitive 검색에서 최대 20개, E-value 10⁻³을 사용한다. 검토 분류에는 정렬 길이가 33 이상이고 E-value가 10⁻⁶ 미만인 히트만 사용한다. DiamondScore는 이 필터를 적용하기 전의 전체 보조 검색 결과로 계산한다. 두 검색의 캐시 키와 분석 기록은 분리된다. 캐시가 없을 때는 Top 1 단독보다 추가 검색 비용이 든다.
 3. 단일 검색의 원래 정렬로 양쪽 정렬 범위를 계산한다. Top 1 접근번호가 보조 검색에 없어도 원래 GO를 유지한다. Top 1 자체가 없으면 보조 검색에서 찾은 단백질의 이름이나 GO를 이식하지 않는다. Pfam 검출 결과는 그대로 남는다.
-4. 0.5.0부터 D는 기본 방식이다. C는 자체 대표 선정과 기존 근거 판정을 그대로 사용한다. D의 주석은 검토 분류나 지표값에 따라 추가 또는 삭제되지 않는다. 예제는 TSV 기반이므로 최상위 1개로 실행한다.
+4. 0.5.0부터 이 방식이 기본값이다. 검토 분류나 지표값에 따라 GO 용어를 추가하거나 삭제하지 않는다. 비교 대상인 C 방식은 자체적으로 대표 히트를 선정하고 근거를 판정한다. 예제는 TSV 기반이므로 최상위 1개로 실행한다.
 
 ## 논문에서 가져온 지표와 적용 범위
 
 |근거|AnnoStudio에 적용한 방법|적용 범위와 차이|
 |---|---|---|
-|[Götz 등, Blast2GO, 2008](https://academic.oup.com/nar/article/36/10/3420/2410320)|유사도, 정렬 범위, GO 계층, 근거 코드를 함께 검토한다.|D에서는 이 정보로 Top 1의 GO 집합을 다시 선택하지 않는다.|
+|[Götz 등, Blast2GO, 2008](https://academic.oup.com/nar/article/36/10/3420/2410320)|유사도, 정렬 범위, GO 계층, 근거 코드를 함께 검토한다.|기본 방식에서는 이 정보로 Top 1의 GO 집합을 다시 선택하지 않는다.|
 |[Kulmanov와 Hoehndorf, DeepGOPlus, 2020, 2.2.3절 식 (3)](https://academic.oup.com/bioinformatics/article/36/2/422/5539866)|DiamondScore는 해당 GO를 지지하는 hit의 비트 점수 합을 전체 비트 점수 합으로 나눈 값이다.|로컬 Swiss-Prot, 최대 20개, E ≤ 0.001, 접근번호당 최고 비트 점수 하나를 사용한다. 신경망 부분은 사용하지 않는다.|
 |[Törönen 등, PANNZER2, 2018, Homology search](https://doi.org/10.1093/nar/gky350)|동일도 ≥40%, 질의 및 대상 정렬 범위 각각 ≥60%를 확인한다.|원 논문의 검색 필터를 Top 1의 참고 지표로 사용한다. 범위는 각 서열에서 정렬 양 끝을 포함한 길이를 전장으로 나눈 값이다.|
 |[GO 관계 규칙](https://geneontology.org/docs/ontology-relations/)|동일 분야의 is_a와 part_of를 따라 상위 GO에 지지를 전달한다.|MF, BP, CC를 구분하고 직접 지지와 하위 용어만을 통한 지지를 분리한다.|

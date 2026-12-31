@@ -5,11 +5,13 @@
 > [!IMPORTANT]
 > **Under active development. Only previews are available.** There is no stable release yet. Features and file formats may change.
 
+[macOS · Apple Silicon](https://github.com/macarima/AnnoStudio/releases/download/v0.7.0-preview.3/AnnoStudio-0.7.0-preview3-macOS-arm64.zip) · [Windows · x64](https://github.com/macarima/AnnoStudio/releases/download/v0.7.0-preview.3/AnnoStudio-0.7.0-preview3-windows-x64.zip) · [Release notes and checksums](https://github.com/macarima/AnnoStudio/releases/tag/v0.7.0-preview.3)
+
 AnnoStudio is a desktop app for reviewing protein function predictions and writing accepted annotations to a new GFF3 file.
 
 The default workflow, **[Top Hit + GO Evidence Review](#evidence)**, keeps the product name and Gene Ontology (GO) terms from the highest-ranked reference protein. It shows which terms other proteins and Pfam domains support so you can prioritize what to review.
 
-[Workflow](#workflow) · [Build](#install) · [Try the example](#demo) · [Databases](#databases) · [GO analysis](#go) · [Figures and tables](#figures) · [Development](#build)
+[Workflow](#workflow) · [Install](#install) · [Try the example](#demo) · [Databases](#databases) · [GO analysis](#go) · [Figures and tables](#figures) · [Development](#build)
 
 <a id="workflow"></a>
 ## Annotation workflow
@@ -41,19 +43,25 @@ Both terms remain in the prediction. **Review** identifies a term to inspect fir
 [Methods and sources](validation/FIXED_TOP.md) · [Evaluation across 12 species](validation/results/refined/report.md) (both in Korean)
 
 <a id="install"></a>
-## Build the preview
+## Install the preview
 
-This repository contains the preview source and synthetic examples. Large reference databases, original study data and app binaries are excluded. Use Git and Python 3.13 to build from source.
+Download the ZIP for your platform above and extract it in full. Python is included. You can download reference databases separately in the app.
 
-| Platform | Build instructions | Verification |
+| Platform | What to open | Tested on |
 |---|---|---|
-| macOS on Apple Silicon | macOS commands below | App launch and example analysis tested |
-| Windows x64 | Windows commands below | Portable ZIP tested with Wine on macOS. Testing on a Windows PC is pending. |
+| macOS · Apple Silicon | `AnnoStudio.app` | Apple Silicon Mac. Ad hoc signature, no Apple notarization. |
+| Windows x64 | `AnnoStudio/AnnoStudio.exe` with `_internal` beside it | Windows 11 x64 PC. Unsigned. No WSL required. |
+
+We tested BLAST+ and DIAMOND with full reference databases and a small query set on both systems. Windows tests covered paths with spaces and Korean characters. Tests simulated unavailable short names at the Windows API boundary. Intel Macs remain untested.
+
+### Build from source
+
+We used Python 3.13 on macOS and Python 3.12 on Windows for these builds.
 
 On macOS, run these commands in Terminal.
 
 ```sh
-git clone https://github.com/macarima/AnnoStudio.git
+git clone --branch v0.7.0-preview.3 https://github.com/macarima/AnnoStudio.git
 cd AnnoStudio
 python3.13 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
@@ -63,9 +71,9 @@ python3.13 -m venv .venv
 On Windows x64, run these commands in PowerShell.
 
 ```powershell
-git clone https://github.com/macarima/AnnoStudio.git
+git clone --branch v0.7.0-preview.3 https://github.com/macarima/AnnoStudio.git
 Set-Location AnnoStudio
-py -3.13 -m venv .venv
+py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe tools/windows_preview.py
 ```
@@ -75,7 +83,7 @@ The build downloads DIAMOND 2.2.9 from its official release and verifies its SHA
 <a id="demo"></a>
 ## Try the example
 
-Open `dist/0.7.0/AnnoStudio.app` on macOS or `dist/0.7.0/windows/AnnoStudio/AnnoStudio.exe` after the Windows build. Switch between **EN** and **한국어** in the upper left. Switching during a run preserves inputs, filters, row selection, edits and decisions. The app remembers the last language.
+If you built from source, open `dist/0.7.0/AnnoStudio.app` on macOS or `dist/0.7.0/windows/AnnoStudio/AnnoStudio.exe` on Windows. Switch between **EN** and **한국어** in the upper left. Switching during a run preserves inputs, filters, row selection, edits and decisions. The app remembers the last language.
 
 1. Select **Load example → Run analysis**. The synthetic sequences and illustrative GO terms let you try the workflow offline without an account or a reference download.
 2. Proteins `PROT_A` and `PROT_B` have hits and map to transcripts. `PROT_C` has no hit. `PROT_D` has a hit but no matching GFF3 feature.
@@ -84,12 +92,11 @@ Open `dist/0.7.0/AnnoStudio.app` on macOS or `dist/0.7.0/windows/AnnoStudio/Anno
 
 ![Reviewing four synthetic proteins in AnnoStudio with two annotations selected for GFF3 export](docs/images/review-en.png)
 
-### Using the portable Windows ZIP
+### Reuse a database on Windows
 
-1. Extract the complete portable `AnnoStudio-0.7.0-preview3-windows-x64.zip` built as described under [Development](#build). Keep `app` and `runtime` alongside `AnnoStudio.exe`. This package includes Python and runs without WSL.
-2. Run the example and try **Figures and tables**.
-3. To reuse a database set from a Mac, copy the entire `AnnoStudio-library` directory. In **Databases → Choose folder**, select its parent, then **Verify files → Apply**. The PC builds its own search indexes.
-4. The Wine test environment used a separate ICU compatibility setup. That setup is excluded from the Windows ZIP. Native Windows testing is pending.
+To reuse a database set from a Mac, copy the entire `AnnoStudio-library` directory. In **Databases → Choose folder**, select its parent, then **Verify files → Apply**. The PC builds its own search indexes.
+
+If the cache path contains spaces and Windows short names are unavailable, AnnoStudio stages the BLAST+ index in a separate temporary directory. If the app cannot find a suitable location, set `TEMP` to a writable path without spaces.
 
 <a id="databases"></a>
 ## Install and update databases
@@ -180,9 +187,9 @@ Default propagation follows `is_a` and `part_of`. The [GO relations guide](https
 <a id="build"></a>
 ## Development
 
-To build the portable Windows ZIP on a Mac, install the requirements and LLVM tools `clang`, `lld-link`, `llvm-dlltool`, `llvm-rc` and `llvm-cvtres`. Run `python tools/win64/portable.py`. The pinned URLs and checksums are in `tools/win64/packages.json`. The build writes to `dist/0.7.0/windows`. The target PC needs no build tools. Launch the portable EXE with `ANNOSTUDIO_SELF_TEST=1` in its process environment for diagnostics. The test writes `%TEMP%/AnnoStudio-self-test.log` and startup exceptions go to `%TEMP%/AnnoStudio-startup.log`.
+The published Windows ZIP is a native Windows build. To build the separate experimental portable ZIP on a Mac, install the requirements and LLVM tools `clang`, `lld-link`, `llvm-dlltool`, `llvm-rc` and `llvm-cvtres`. Run `python tools/win64/portable.py`. The pinned URLs and checksums are in `tools/win64/packages.json`. The build writes to `dist/0.7.0/windows`. The target PC needs no build tools. Launch the portable EXE with `ANNOSTUDIO_SELF_TEST=1` in its process environment for diagnostics. The test writes `%TEMP%/AnnoStudio-self-test.log` and startup exceptions go to `%TEMP%/AnnoStudio-startup.log`.
 
-For native builds, `tools/build.py` uses the Python environment of the target OS. On Windows, `tools/windows_preview.py` builds, tests and archives the preview with a SHA-256 checksum. An existing `engines/diamond.exe` can be used for a custom Windows build. Native Windows and Intel Mac verification are pending.
+For native builds, `tools/build.py` uses the Python environment of the target OS. On Windows, `tools/windows_preview.py` builds, tests and archives the preview with a SHA-256 checksum. An existing `engines/diamond.exe` can be used for a custom Windows build.
 
 Run the following checks from an activated development environment on macOS after building the engine.
 

@@ -22,6 +22,60 @@ def executable(name, folder=''):
     raise FileNotFoundError(f'{leaf} · BLAST+ bin 폴더를 지정하세요 / Select the installed BLAST+ bin folder')
 
 
+def windows_path(directory):
+    import ctypes
+    short=ctypes.create_unicode_buffer(32768)
+    length=ctypes.windll.kernel32.GetShortPathNameW(str(directory),short,len(short))
+    return Path(short.value) if 0<length<len(short) else directory
+
+
+def staging_bases(work):
+    yield Path(tempfile.gettempdir())
+    if os.environ.get('LOCALAPPDATA'):
+        yield Path(os.environ['LOCALAPPDATA'])/'Temp'
+    home=Path.home().resolve()
+    for parent in work.resolve().parents:
+        if parent.is_relative_to(home):
+            yield parent
+    yield home
+    # Use only an existing Windows Temp, never create or reconfigure it.
+    import ctypes
+    buf=ctypes.create_unicode_buffer(32768)
+    if 0<ctypes.windll.kernel32.GetWindowsDirectoryW(buf,len(buf))<len(buf):
+        yield Path(buf.value)/'Temp'
+
+
+def build_index(call,work):
+    index=work/'index'
+    index.mkdir()
+    def build(prefix):
+        # BLAST 2.17's Windows LMDB backend fails on non-ASCII paths.
+        v4=os.name=='nt' and not (str(index).isascii() and str(prefix).isascii())
+        opts=['-blastdb_version','4'] if v4 else []
+        call('makeblastdb','-in','reference.fa','-dbtype','prot','-out',str(prefix/'proteins'),*opts)
+    if os.name!='nt':
+        return build(Path('index'))
+    # makeblastdb reopens the absolute output as a space-separated DB list.
+    path=windows_path(index)
+    if not any(c.isspace() for c in str(path)):
+        return build(path)
+    # Short names can be disabled. Stage privately, then copy into the
+    # unpublished work directory so the final rename stays on one volume.
+    for base in staging_bases(work):
+        if not base.is_absolute() or any(c.isspace() for c in str(base)):
+            continue
+        try:
+            stage=tempfile.TemporaryDirectory(prefix='AnnoStudio-',dir=base)
+        except OSError:
+            continue
+        with stage as tmp:
+            build(Path(tmp))
+            shutil.copytree(tmp,index,dirs_exist_ok=True)
+        return
+    raise OSError('BLAST+ could not create an index. Set TEMP to a writable folder without spaces. '
+                  '/ BLAST+ 색인을 만들 수 없습니다. TEMP를 공백이 없고 쓰기 가능한 폴더로 지정하세요.')
+
+
 def local(c,work,cache,hashes,status,cancel,report):
     def call(name,*args):
         return engine.command(args,work,cancel,executable(name,c.blast_bin))
@@ -37,10 +91,11 @@ def local(c,work,cache,hashes,status,cancel,report):
         folder=cache/('ncbi_'+key)
         if not folder.exists():
             report['reference_replacements']=engine.sanitise(c.db,work/'reference.fa')
-            (work/'index').mkdir()
-            call('makeblastdb','-in','reference.fa','-dbtype','prot','-out','index/proteins')
+            build_index(call,work)
             (work/'index').rename(folder)
         db=folder/'proteins'
+        if os.name=='nt':
+            db=Path(os.path.relpath(db,work))
     status('blast')
     opts=['-evalue',str(max(c.expect,1e-3) if c.policy else c.expect),'-max_target_seqs',str(c.limit),'-max_hsps','1',
           '-outfmt','6 '+' '.join(engine.COLUMNS+['positive'])]

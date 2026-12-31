@@ -1,4 +1,4 @@
-AnnoStudio 0.1.1, local development build
+AnnoStudio 0.7.0 Preview 3
 DIAMOND 2.2.9 official distribution, launched as a separate executable.
 https://github.com/bbuchfink/diamond/releases/tag/v2.2.9
 Source https://github.com/bbuchfink/diamond/tree/59dab9c4b2393f7657d0480f36d8f205f5d8cfac
@@ -7,9 +7,8 @@ https://github.com/macarima/eukgene/tree/e0763cd235d8193f053600a82d0ab6ecd2c6644
 PySide6 Essentials and Shiboken 6.10.3 (Qt for Python) https://www.qt.io/qt-for-python
 PyHMMER 0.12.3 https://github.com/althonos/pyhmmer
 psutil 7.2.2 https://github.com/giampaolo/psutil
-External redistribution has not been prepared.
 
-AnnoStudio 0.6.0 • bundled ontology
+Bundled ontology
 Gene Ontology Consortium. Gene Ontology, go-basic.obo, release 2026-07-26.
 https://geneontology.org/ • https://geneontology.org/docs/go-citation-policy/
 https://release.geneontology.org/2026-07-26/ontology/go-basic.obo
@@ -18,11 +17,9 @@ The original OBO is distributed gzip-compressed without content changes.
 Generic GO slim, same release and license. Unmodified.
 https://current.geneontology.org/ontology/subsets/goslim_generic.obo
 
-AnnoStudio 0.7.0 preview
 XlsxWriter 3.2.5 https://github.com/jmcnamara/XlsxWriter (BSD-2-Clause)
 NCBI BLAST+ is optional, launched from a user installation, not bundled.
 
-Preview 3
 certifi 2026.11.20 (Mozilla CA bundle, MPL-2.0). See Certifi.txt.
 https://github.com/certifi/python-certifi
 Optional user-initiated downloads, each subject to the source's own terms:
@@ -30,3 +27,12 @@ https://www.uniprot.org/release-notes/downloads
 https://pfam-docs.readthedocs.io/en/latest/ftp-site.html
 https://geneontology.org/docs/download-ontology/
 https://geneontology.org/docs/download-mappings/
+
+Native build components
+Python for macOS 3.13.11 https://www.python.org/downloads/release/python-31311/
+Python for Windows 3.12.10 https://www.python.org/downloads/release/python-31210/
+PyInstaller bootloader https://github.com/pyinstaller/pyinstaller/tree/v6.22.3
+Qt 6.10.3 https://download.qt.io/archive/qt/6.10/6.10.3/single/
+Qt for Python https://code.qt.io/cgit/pyside/pyside-setup.git/tag/?h=v6.10.3
+DIAMOND source https://github.com/bbuchfink/diamond/archive/refs/tags/v2.2.9.tar.gz
+Additional license texts accompany the release in the third-party notices ZIP.

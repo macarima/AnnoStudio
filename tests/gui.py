@@ -185,6 +185,11 @@ def smoke(out):
     exercise(w,out)
     w.dirty=False
     w.close()
+    # This smoke test never enters app.exec(), so drain deferred widget
+    # deletions on the GUI thread before QApplication is torn down.
+    from PySide6.QtCore import QEvent
+    w.deleteLater()
+    app.sendPostedEvents(None, QEvent.DeferredDelete)
     if __import__('sys').stdout:
         print('GUI smoke OK')
 

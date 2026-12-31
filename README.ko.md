@@ -5,6 +5,8 @@
 > [!IMPORTANT]
 > **현재 개발 중이며 프리뷰만 공개하고 있습니다.** 정식 버전은 아직 출시되지 않았습니다. 기능과 파일 형식은 변경될 수 있습니다.
 
+[macOS · Apple Silicon](https://github.com/macarima/AnnoStudio/releases/download/v0.7.0-preview.3/AnnoStudio-0.7.0-preview3-macOS-arm64.zip) · [Windows · x64](https://github.com/macarima/AnnoStudio/releases/download/v0.7.0-preview.3/AnnoStudio-0.7.0-preview3-windows-x64.zip) · [릴리즈 노트와 체크섬](https://github.com/macarima/AnnoStudio/releases/tag/v0.7.0-preview.3)
+
 AnnoStudio는 단백질 FASTA에서 기능 후보를 찾고 사용자가 채택한 주석을 새 GFF3에 기록하는 데스크톱 앱입니다.
 
 기본 분석인 **[최상위 히트 + GO 근거 평가](#evidence)**는 서열 검색에서 가장 높은 순위에 오른 참조 단백질의 기능명과 Gene Ontology(GO) 용어를 유지합니다. 다른 단백질과 Pfam 도메인이 각 GO 용어를 얼마나 뒷받침하는지 보여 주어, 먼저 검토할 항목을 찾을 수 있습니다.
@@ -43,17 +45,23 @@ Preview 3의 **GO 설정**에서 `D · Top 1 + GO별 근거 평가`로 표시되
 <a id="install"></a>
 ## 설치
 
-이 저장소는 프리뷰 소스와 합성 예제를 제공합니다. 참조 DB, 분석 원본, 실행 파일은 저장소에 포함하지 않습니다. 빌드에는 Python 3.13 환경을 사용합니다.
+위에서 운영체제에 맞는 ZIP을 받아 전체를 풀어 주세요. Python을 별도로 설치할 필요가 없습니다. 전체 참조 DB는 앱에서 선택해 받습니다.
 
-| 플랫폼 | 빌드 방법 | 검증 상태 |
+| 플랫폼 | 실행 파일 | 확인한 환경 |
 |---|---|---|
-| macOS · Apple Silicon | 아래 macOS 빌드 명령 | 앱 실행과 예제 분석 확인 |
-| Windows x64 | 아래 Windows 빌드 명령 | 휴대용 ZIP은 Mac의 Wine에서 시험했습니다. Windows 실기 검증은 진행 전입니다. |
+| macOS · Apple Silicon | `AnnoStudio.app` | Apple Silicon Mac, 임시 서명, Apple 공증 없음 |
+| Windows x64 | `AnnoStudio/AnnoStudio.exe`와 같은 폴더에 `_internal` 유지 | Windows 11 x64 실기, 배포 서명 없음, WSL 불필요 |
+
+두 환경에서 BLAST+와 DIAMOND를 실제 참조 DB와 소규모 예제로 검증했습니다. Windows에서는 한글과 공백이 들어간 경로를 시험했고, 짧은 경로를 사용할 수 없는 경우는 Windows API 응답을 모의했습니다. Intel Mac은 검증하지 않았습니다.
+
+### 소스에서 직접 빌드하기
+
+프리뷰 빌드에는 macOS에서 Python 3.13, Windows에서 Python 3.12를 사용했습니다.
 
 macOS에서는 터미널에서 다음 명령을 실행합니다.
 
 ```sh
-git clone https://github.com/macarima/AnnoStudio.git
+git clone --branch v0.7.0-preview.3 https://github.com/macarima/AnnoStudio.git
 cd AnnoStudio
 python3.13 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
@@ -63,9 +71,9 @@ python3.13 -m venv .venv
 Windows x64에서는 PowerShell에서 다음 명령을 실행합니다.
 
 ```powershell
-git clone https://github.com/macarima/AnnoStudio.git
+git clone --branch v0.7.0-preview.3 https://github.com/macarima/AnnoStudio.git
 Set-Location AnnoStudio
-py -3.13 -m venv .venv
+py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe tools/windows_preview.py
 ```
@@ -77,7 +85,7 @@ py -3.13 -m venv .venv
 
 왼쪽 위 **EN / 한국어** 버튼을 누르면 분석 중에도 현재 창에서 바로 언어가 바뀝니다. 입력 파일, 검색어, 필터, 선택 행, 편집 및 채택 상태가 유지되며 다음 실행에도 마지막으로 선택한 언어를 사용합니다.
 
-macOS에서는 `dist/0.7.0/AnnoStudio.app`, Windows에서 직접 빌드한 경우에는 `dist/0.7.0/windows/AnnoStudio/AnnoStudio.exe`를 엽니다. 예제에는 실제 생물학적 의미가 없는 합성 서열과 시연용 GO가 들어 있습니다.
+직접 빌드했다면 macOS에서는 `dist/0.7.0/AnnoStudio.app`, Windows에서는 `dist/0.7.0/windows/AnnoStudio/AnnoStudio.exe`를 엽니다. 예제에는 실제 생물학적 의미가 없는 합성 서열과 시연용 GO가 들어 있습니다.
 
 1. **예제 불러오기**와 **분석 시작**을 차례로 누릅니다. 분석할 때 네트워크 연결이나 계정이 필요 없습니다.
 2. 예제에서 `PROT_A`와 `PROT_B`는 검색 결과가 있고 전사체에 연결됩니다. `PROT_C`는 검색 결과가 없습니다. `PROT_D`는 검색되지만 GFF3에 연결되지 않습니다.
@@ -86,12 +94,11 @@ macOS에서는 `dist/0.7.0/AnnoStudio.app`, Windows에서 직접 빌드한 경�
 
 ![합성 단백질 네 개 중 두 개를 GFF3에 기록하도록 채택한 한국어 검토 화면](docs/images/review-ko.png)
 
-### Windows 휴대용 ZIP 사용법
+### Windows에서 기존 DB 사용하기
 
-1. [개발자 안내](#build)에 따라 만든 휴대용 `AnnoStudio-0.7.0-preview3-windows-x64.zip` 전체를 로컬 폴더에 풉니다. `app`과 `runtime`을 같은 위치에 둔 채 **AnnoStudio.exe**를 열어 주세요. 별도 Python이나 WSL은 필요하지 않습니다.
-2. **예제 불러오기 → 분석 시작**으로 예제 단백질을 확인합니다. **그림 및 표**에서 그림과 표를 저장할 수 있습니다.
-3. Mac에서 이미 받은 DB는 `AnnoStudio-library` 폴더 전체를 복사해서 **DB 관리 → 폴더 변경**에서 그 상위 폴더를 선택하고 **무결성 검사 → 적용** 순서로 사용합니다. 색인은 해당 PC에서 새로 만듭니다.
-4. 이 빌드는 Mac의 Wine 시험 환경에서 검증했습니다. Windows 실기에서의 동작은 아직 검증하지 않았습니다. 시험한 Wine 환경에는 ICU 호환 구성을 별도로 추가했습니다. 이 구성은 Windows 배포 ZIP에 들어 있지 않습니다.
+Mac에서 이미 받은 DB는 `AnnoStudio-library` 폴더 전체를 복사한 뒤 **DB 관리 → 폴더 변경**에서 그 상위 폴더를 선택하고 **무결성 검사 → 적용**을 누릅니다. 검색 색인은 Windows에서 새로 만듭니다.
+
+BLAST+ 색인 생성 중 짧은 경로를 사용할 수 없고 경로에 공백이 있으면 AnnoStudio가 별도 임시 폴더를 사용합니다. 공백이 없는 임시 폴더를 찾을 수 없다는 오류가 뜨면 쓰기 가능한 공백 없는 위치를 `TEMP`로 지정하세요.
 
 <a id="databases"></a>
 ## 데이터베이스 설치와 업데이트
@@ -184,14 +191,14 @@ Swiss-Prot 및 Pfam은 배포처의 MD5와 크기, GO 파일은 서버의 ETag, 
 <a id="build"></a>
 ## 개발자 안내
 
-**Windows 휴대용 ZIP**은 Python 3.13, requirements.txt의 개발 환경과 LLVM 도구 clang, lld-link, llvm-dlltool, llvm-rc, llvm-cvtres가 있는 Mac에서 `python tools/win64/portable.py`로 생성합니다. 프로젝트에 고정된 공식 배포 URL과 SHA-256은 `tools/win64/packages.json`에 있습니다. 결과물은 `dist/0.7.0/windows`에 기록됩니다. 앱을 실행하는 Windows PC에는 빌드 도구가 필요하지 않습니다. Windows에서 `ANNOSTUDIO_SELF_TEST=1` 환경 변수를 프로세스에만 설정해 실행하면 자체 검사를 수행합니다. 로그는 `%TEMP%/AnnoStudio-self-test.log`에 기록되고 예외 정보는 `%TEMP%/AnnoStudio-startup.log`에 기록됩니다.
+공개한 Windows ZIP은 Windows에서 직접 빌드했습니다. 별도의 실험용 **Windows 휴대용 ZIP**은 Python 3.13, requirements.txt의 개발 환경과 LLVM 도구 clang, lld-link, llvm-dlltool, llvm-rc, llvm-cvtres가 있는 Mac에서 `python tools/win64/portable.py`로 생성합니다. 프로젝트에 고정된 공식 배포 URL과 SHA-256은 `tools/win64/packages.json`에 있습니다. 결과물은 `dist/0.7.0/windows`에 기록됩니다. 앱을 실행하는 Windows PC에는 빌드 도구가 필요하지 않습니다. Windows에서 `ANNOSTUDIO_SELF_TEST=1` 환경 변수를 프로세스에만 설정해 실행하면 자체 검사를 수행합니다. 로그는 `%TEMP%/AnnoStudio-self-test.log`에 기록되고 예외 정보는 `%TEMP%/AnnoStudio-startup.log`에 기록됩니다.
 
-Python 3.13 전용 가상환경을 사용했습니다. requirements.txt 설치 후 python tools/build.py로 해당 OS에서 빌드합니다. 엔진이 없으면 빌드 시 공식 DIAMOND 2.2.9 배포본을 내려받고 체크섬을 대조합니다. Windows에서 Eukgene의 한글 경로 패치를 적용한 diamond.exe를 쓰려면 해당 빌드를 engines 폴더에 두고 패키징합니다. Windows 실기와 Intel Mac은 미검증입니다.
+`requirements.txt` 설치 후 `python tools/build.py`로 해당 OS에서 빌드합니다. 엔진이 없으면 빌드 시 공식 DIAMOND 2.2.9 배포본을 내려받고 체크섬을 대조합니다. Windows에서 Eukgene의 한글 경로 패치를 적용한 diamond.exe를 쓰려면 해당 빌드를 engines 폴더에 두고 패키징합니다.
 
 - `python -m unittest discover -v`
 - `QT_QPA_PLATFORM=offscreen python -m tests.gui`
 - `ANNOSTUDIO_SELF_TEST=1 dist/0.7.0/AnnoStudio.app/Contents/MacOS/AnnoStudio`
 
-Eukgene에서 가져온 FASTA 처리와 DIAMOND 출력 형식의 출처는 licenses 폴더에 있습니다. AnnoStudio 자체 코드의 라이선스는 아직 확정되지 않았습니다. 외부 구성 요소별 라이선스는 [출처 및 고지](licenses/SOURCES.txt)를 확인하세요. Windows x64에서 의존성을 설치한 후 python tools/windows_preview.py를 실행하면 빌드, 테스트, ZIP 및 SHA-256 생성을 순차 진행합니다. 실제 Windows 실행은 미검증입니다.
+Eukgene에서 가져온 FASTA 처리와 DIAMOND 출력 형식의 출처는 licenses 폴더에 있습니다. AnnoStudio 자체 코드의 라이선스는 아직 확정되지 않았습니다. 외부 구성 요소별 라이선스는 [출처 및 고지](licenses/SOURCES.txt)를 확인하세요. Windows x64에서 의존성을 설치한 후 python tools/windows_preview.py를 실행하면 빌드, 테스트, ZIP 및 SHA-256 생성을 순차 진행합니다.
 
 [English](README.md) · **한국어**

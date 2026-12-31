@@ -1,0 +1,9 @@
+* text=auto
+*.py text eol=lf
+*.md text eol=lf
+*.cmd text eol=crlf
+*.gff3 text eol=lf
+*.faa text eol=lf
+*.obo -text -diff
+*.gz binary
+*.png binary

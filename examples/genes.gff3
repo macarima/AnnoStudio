@@ -1,0 +1,11 @@
+##gff-version 3
+##sequence-region demo 1 3000
+demo	demo	gene	101	430	.	+	.	ID=gA
+demo	demo	mRNA	101	430	.	+	.	ID=tA;Parent=gA
+demo	demo	CDS	101	430	.	+	0	ID=cA;Parent=tA;protein_id=PROT_A
+demo	demo	gene	901	1230	.	+	.	ID=gB
+demo	demo	mRNA	901	1230	.	+	.	ID=tB;Parent=gB;product=Original
+demo	demo	CDS	901	1230	.	+	0	ID=cB;Parent=tB;protein_id=PROT_B
+demo	demo	gene	1701	2030	.	+	.	ID=gC
+demo	demo	mRNA	1701	2030	.	+	.	ID=tC;Parent=gC
+demo	demo	CDS	1701	2030	.	+	0	ID=cC;Parent=tC;protein_id=PROT_C

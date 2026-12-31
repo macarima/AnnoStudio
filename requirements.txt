@@ -1,0 +1,6 @@
+PySide6-Essentials==6.10.3
+pyhmmer==0.12.3
+psutil==7.2.2
+pyinstaller==6.22.3
+XlsxWriter==3.2.5
+certifi==2026.11.20

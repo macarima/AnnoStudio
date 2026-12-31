@@ -1,0 +1,55 @@
+<?xml version='1.0' encoding='utf-8'?>
+<protein-matches interproscan-version="synthetic" xmlns="urn:example">
+  <protein>
+    <sequence md5="0b787410ecc10727bb739e358c2ed649">DYGNVYNLYFMIPFAIRARDLDTMAQKKNNINSINWSGLQWMFRHCCMQCPDFLCRSCVSVPIESVDKRMSCDLLNIHTKFEQACSHWAMHYHEMRINWHATYSFPEYML</sequence>
+    <xref id="PROT_A" />
+    <matches>
+      <example-match>
+        <signature>
+          <entry ac="IPR000000">
+            <go-xref id="GO:0005737" />
+          </entry>
+        </signature>
+      </example-match>
+    </matches>
+  </protein>
+  <protein>
+    <sequence md5="3f43672495f6d788c37615db62076090">SWGKASGTTQPANDHTWQNRCVHYMANWDFEQCECMYVMNAWCTHEHKPDDLIFAYEFMAVMDVFRDIREQEVQVWTLYQLNFGQEEWKTSKFLTVYYSITADFRPMMCQ</sequence>
+    <xref id="PROT_B" />
+    <matches>
+      <example-match>
+        <signature>
+          <entry ac="IPR000000">
+            <go-xref id="GO:0005634" />
+          </entry>
+        </signature>
+      </example-match>
+    </matches>
+  </protein>
+  <protein>
+    <sequence md5="d87b0ac5db25b90040fdc6c58f76f641">SHDLVAKNMTCIWPQKKFTTFTPERMSFGVFTQKVEKGPTEPSVCFWFVMFHNIGVSTTSYEEGADMYRPWQIVMDFRKREYHFPRWQLLGQVHAHLHFEWMHYALVAMC</sequence>
+    <xref id="PROT_C" />
+    <matches>
+      <example-match>
+        <signature>
+          <entry ac="IPR000000">
+            <go-xref id="GO:0005737" />
+          </entry>
+        </signature>
+      </example-match>
+    </matches>
+  </protein>
+  <protein>
+    <sequence md5="5f398a8ddd6ddddb00705eb6eeb9b73c">DYGNVYNLYFMIPFAIRARDLDTMAQKKNNINSINWSGLQWMFRHCCMQCPDFLCRSCVSVPIESVDKRMSCDLLNIHTKFEQACSHWAMHY</sequence>
+    <xref id="PROT_D" />
+    <matches>
+      <example-match>
+        <signature>
+          <entry ac="IPR000000">
+            <go-xref id="GO:0005829" />
+          </entry>
+        </signature>
+      </example-match>
+    </matches>
+  </protein>
+</protein-matches>

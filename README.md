@@ -11,7 +11,7 @@ AnnoStudio is a desktop app for reviewing protein function predictions and writi
 
 The default workflow, **[Top Hit + GO Evidence Review](#evidence)**, keeps the product name and Gene Ontology (GO) terms from the highest-ranked reference protein. It shows which terms other proteins and Pfam domains support so you can prioritize what to review.
 
-[Workflow](#workflow) · [Install](#install) · [Try the example](#demo) · [Databases](#databases) · [GO analysis](#go) · [Figures and tables](#figures) · [Development](#build)
+[Workflow](#workflow) · [Install](#install) · [Try the example](#demo) · [Databases](#databases) · [GO analysis](#go) · [Figures and tables](#figures) · [Development](#build) · [Citation](#cite) · [License](#license)
 
 <a id="workflow"></a>
 ## Annotation workflow
@@ -199,6 +199,18 @@ QT_QPA_PLATFORM=offscreen python -m tests.gui
 ANNOSTUDIO_SELF_TEST=1 dist/0.7.0/AnnoStudio.app/Contents/MacOS/AnnoStudio
 ```
 
-The project license is pending. See [third-party sources and notices](licenses/SOURCES.txt) for component licenses and the provenance of the FASTA handling and DIAMOND output fields adapted from Eukgene.
+<a id="cite"></a>
+## How to cite AnnoStudio
+
+Please cite the version you used. For Preview 3, use [CITATION.cff](CITATION.cff) or the following reference.
+
+> Kim, H.-S. (2026). *AnnoStudio* (Version 0.7.0 Preview 3) [Computer software]. GitHub. https://github.com/macarima/AnnoStudio/releases/tag/v0.7.0-preview.3
+
+<a id="license"></a>
+## License
+
+Copyright © 2026 Hui-Su Kim (macarima). AnnoStudio's own code, including version 0.7.0 Preview 3, is licensed under the [GNU General Public License, version 3 or any later version](LICENSE) (`GPL-3.0-or-later`).
+
+Third-party software and data retain their own licenses. See [sources and notices](licenses/SOURCES.txt) for details, including the FASTA handling and DIAMOND output fields adapted from Eukgene.
 
 **English** · [한국어](README.ko.md)

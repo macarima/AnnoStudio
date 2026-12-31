@@ -38,6 +38,7 @@ os.environ['PYINSTALLER_CONFIG_DIR']=str(root/'build'/'cache')
 args=[sys.executable,'-m','PyInstaller','--windowed','--onedir','--name','AnnoStudio',
       '--add-data','anno/style.qss:anno','--add-data','examples:examples',
       '--add-data','licenses:licenses','--add-data','resources:resources',
+      '--add-data','LICENSE:licenses',
       '--collect-data','certifi','--exclude-module','pyhmmer.tests','--add-binary',str(binary)+':engines']
 import pyhmmer
 # Cython dynamically imports platform modules from a namespace package.

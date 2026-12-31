@@ -57,6 +57,7 @@ def stage(root):
     for d in ('anno','resources','licenses','tests','examples'):
         shutil.copytree(ROOT/d,app/d,ignore=shutil.ignore_patterns('__pycache__','.DS_Store','*.pyc'))
     shutil.copy2(HERE/'anno_start.py',app)
+    shutil.copy2(ROOT/'LICENSE',app/'licenses'/'LICENSE')
     shutil.copy2(HERE/'packages.json',app/'licenses/windows-packages.json')
     for entry in json.loads((HERE/'packages.json').read_text()):
         archive=download(entry)

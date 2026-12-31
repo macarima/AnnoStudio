@@ -1,4 +1,16 @@
 AnnoStudio 0.7.0 Preview 3
+Copyright (C) 2026 Hui-Su Kim (macarima)
+SPDX-License-Identifier: GPL-3.0-or-later
+
+You may redistribute and modify AnnoStudio under the GNU General Public
+License as published by the Free Software Foundation, either version 3
+of the License or (at your option) any later version.
+AnnoStudio comes without any warranty, including the implied warranties
+of merchantability or fitness for a particular purpose. See LICENSE.
+Source and build instructions https://github.com/macarima/AnnoStudio
+
+Third-party software and data retain their own licenses.
+
 DIAMOND 2.2.9 official distribution, launched as a separate executable.
 https://github.com/bbuchfink/diamond/releases/tag/v2.2.9
 Source https://github.com/bbuchfink/diamond/tree/59dab9c4b2393f7657d0480f36d8f205f5d8cfac

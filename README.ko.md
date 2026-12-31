@@ -11,7 +11,7 @@ AnnoStudio는 단백질 FASTA에서 기능 후보를 찾고 사용자가 채택�
 
 기본 분석인 **[최상위 히트 + GO 근거 평가](#evidence)**는 서열 검색에서 가장 높은 순위에 오른 참조 단백질의 기능명과 Gene Ontology(GO) 용어를 유지합니다. 다른 단백질과 Pfam 도메인이 각 GO 용어를 얼마나 뒷받침하는지 보여 주어, 먼저 검토할 항목을 찾을 수 있습니다.
 
-[전체 흐름](#workflow) · [설치](#install) · [예제로 시작하기](#demo) · [데이터베이스](#databases) · [GO 분석](#go) · [그림과 표](#figures) · [개발자 안내](#build)
+[전체 흐름](#workflow) · [설치](#install) · [예제로 시작하기](#demo) · [데이터베이스](#databases) · [GO 분석](#go) · [그림과 표](#figures) · [개발자 안내](#build) · [인용 방법](#cite) · [라이선스](#license)
 
 <a id="workflow"></a>
 ## 전체 분석 흐름
@@ -199,6 +199,20 @@ Swiss-Prot 및 Pfam은 배포처의 MD5와 크기, GO 파일은 서버의 ETag, 
 - `QT_QPA_PLATFORM=offscreen python -m tests.gui`
 - `ANNOSTUDIO_SELF_TEST=1 dist/0.7.0/AnnoStudio.app/Contents/MacOS/AnnoStudio`
 
-Eukgene에서 가져온 FASTA 처리와 DIAMOND 출력 형식의 출처는 licenses 폴더에 있습니다. AnnoStudio 자체 코드의 라이선스는 아직 확정되지 않았습니다. 외부 구성 요소별 라이선스는 [출처 및 고지](licenses/SOURCES.txt)를 확인하세요. Windows x64에서 의존성을 설치한 후 python tools/windows_preview.py를 실행하면 빌드, 테스트, ZIP 및 SHA-256 생성을 순차 진행합니다.
+Windows x64에서 의존성을 설치한 후 `python tools/windows_preview.py`를 실행하면 빌드, 테스트, ZIP 및 SHA-256 생성을 순차 진행합니다.
+
+<a id="cite"></a>
+## 인용 방법
+
+연구에 사용한 버전을 인용해 주세요. Preview 3를 사용하셨다면 [CITATION.cff](CITATION.cff) 또는 아래 서지 정보를 이용하시면 됩니다.
+
+> Kim, H.-S. (2026). *AnnoStudio* (Version 0.7.0 Preview 3) [Computer software]. GitHub. https://github.com/macarima/AnnoStudio/releases/tag/v0.7.0-preview.3
+
+<a id="license"></a>
+## 라이선스
+
+Copyright © 2026 Hui-Su Kim (macarima). 0.7.0 Preview 3를 포함한 AnnoStudio 자체 코드에는 [GNU 일반 공중 사용 허가서 제3판 또는 그 이후 버전](LICENSE)(`GPL-3.0-or-later`)을 적용합니다.
+
+외부 프로그램과 데이터에는 각각의 라이선스가 적용됩니다. 구성 요소별 라이선스와 Eukgene에서 가져온 FASTA 처리 및 DIAMOND 출력 형식의 출처는 [출처 및 고지](licenses/SOURCES.txt)에서 확인하실 수 있습니다.
 
 [English](README.md) · **한국어**

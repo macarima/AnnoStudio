@@ -1,0 +1,21 @@
+cff-version: "1.2.0"
+message: "If you use AnnoStudio in your research, please cite the version you used."
+type: software
+title: AnnoStudio
+authors:
+  - family-names: Kim
+    given-names: Hui-Su
+version: "0.7.0-preview.3"
+date-released: "2026-12-31"
+commit: "3b065230f236d8573f1b8bec7cea6c14a5d20b52"
+repository-code: "https://github.com/macarima/AnnoStudio"
+url: "https://github.com/macarima/AnnoStudio/releases/tag/v0.7.0-preview.3"
+license: GPL-3.0-or-later
+abstract: >-
+  AnnoStudio is a desktop application for reviewing protein function predictions,
+  analyzing Gene Ontology terms and exporting annotations to GFF3.
+keywords:
+  - bioinformatics
+  - functional annotation
+  - Gene Ontology
+  - GFF3
